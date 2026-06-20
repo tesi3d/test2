@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧物流與人機協作：重構現代供應鏈的未來藍圖</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B3E;
+    --navy-mid: #1A3066;
+    --navy-light: #2A4A8A;
+    --steel: #4A6FA5;
+    --ice: #C8D8F0;
+    --ice-soft: #E8EFF8;
+    --amber: #D4862A;
+    --amber-light: #F2C875;
+    --white: #FFFFFF;
+    --off-white: #F4F7FC;
+    --gray-text: #5A6A82;
+    --dark-text: #0D1B3E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--white);
+    color: var(--dark-text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13, 27, 62, 0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-size: 13px; font-weight: 500; color: var(--ice);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 13px; color: rgba(200,216,240,0.7);
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    border: 1px solid rgba(242,200,117,0.35);
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span {
+    color: var(--amber-light);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--ice);
+    opacity: 0.8;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--amber);
+    color: var(--white);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px; font-weight: 500;
+    padding: 12px 28px;
+    border: none; border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: #BC7425; }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--ice);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px; font-weight: 400;
+    padding: 12px 28px;
+    border: 1px solid rgba(200,216,240,0.35);
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--ice); color: var(--white); }
+
+  /* Hero illustration area */
+  .hero-illustration {
+    position: relative;
+  }
+
+  .warehouse-svg {
+    width: 100%;
+    max-width: 540px;
+    opacity: 0.92;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--navy-mid);
+    padding: 40px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(200,216,240,0.12);
+  }
+
+  .stat-item {
+    padding: 0 40px 0 0;
+    border-right: 1px solid rgba(200,216,240,0.15);
+  }
+  .stat-item:last-child { border-right: none; padding-left: 40px; padding-right: 0; }
+  .stat-item:not(:first-child) { padding-left: 40px; }
+
+  .stat-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 40px; font-weight: 700;
+    color: var(--amber-light);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(200,216,240,0.65);
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+
+  /* SECTION BASE */
+  section { padding: 100px 80px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block;
+    width: 24px; height: 1px;
+    background: var(--steel);
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 16px;
+    color: var(--gray-text);
+    line-height: 1.75;
+    max-width: 640px;
+    margin-bottom: 60px;
+  }
+
+  /* INTRO SECTION */
+  .intro { background: var(--off-white); }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .intro-left {}
+  .intro-right {}
+
+  .challenge-card {
+    background: var(--white);
+    border: 1px solid rgba(13,27,62,0.08);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    display: flex; align-items: flex-start; gap: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .challenge-card:hover {
+    border-color: var(--steel);
+    transform: translateX(4px);
+  }
+
+  .challenge-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: var(--ice-soft);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .challenge-title {
+    font-size: 15px; font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .challenge-desc {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.65;
+  }
+
+  /* TECH PILLARS */
+  .pillars { background: var(--white); }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(13,27,62,0.08);
+    border: 1px solid rgba(13,27,62,0.08);
+  }
+
+  .pillar-card {
+    background: var(--white);
+    padding: 40px 36px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .pillar-card:hover { background: var(--navy); }
+  .pillar-card:hover .pillar-title { color: var(--white); }
+  .pillar-card:hover .pillar-desc { color: rgba(200,216,240,0.7); }
+  .pillar-card:hover .pillar-num { color: rgba(242,200,117,0.3); }
+  .pillar-card:hover .pillar-icon-wrap { background: var(--navy-mid); }
+
+  .pillar-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 64px; font-weight: 700;
+    color: rgba(13,27,62,0.06);
+    position: absolute; top: 20px; right: 24px;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .pillar-icon-wrap {
+    width: 48px; height: 48px;
+    background: var(--ice-soft);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    transition: background 0.3s;
+  }
+
+  .pillar-title {
+    font-size: 17px; font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.4;
+    transition: color 0.3s;
+  }
+
+  .pillar-desc {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.7;
+    transition: color 0.3s;
+  }
+
+  /* WORKFLOW */
+  .workflow { background: var(--navy); }
+  .workflow .section-title { color: var(--white); }
+  .workflow .section-desc { color: rgba(200,216,240,0.7); }
+  .workflow .section-eyebrow { color: var(--amber-light); }
+  .workflow .section-eyebrow::before { background: var(--amber-light); }
+
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .flow-step {
+    padding: 32px 24px;
+    border: 1px solid rgba(200,216,240,0.12);
+    border-right: none;
+    position: relative;
+  }
+  .flow-step:last-child { border-right: 1px solid rgba(200,216,240,0.12); }
+  .flow-step:hover { background: rgba(200,216,240,0.05); }
+
+  .flow-step-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    color: var(--amber-light);
+    margin-bottom: 16px;
+  }
+
+  .flow-step-icon { font-size: 28px; margin-bottom: 14px; }
+
+  .flow-step-title {
+    font-size: 14px; font-weight: 500;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .flow-step-desc {
+    font-size: 12px;
+    color: rgba(200,216,240,0.55);
+    line-height: 1.65;
+  }
+
+  .flow-arrow {
+    position: absolute; top: 50%; right: -14px;
+    transform: translateY(-50%);
+    width: 28px; height: 28px;
+    background: var(--navy);
+    border: 1px solid rgba(200,216,240,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--ice);
+    z-index: 2;
+  }
+  .flow-step:last-child .flow-arrow { display: none; }
+
+  /* IMPACT */
+  .impact { background: var(--off-white); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .impact-visual {
+    position: relative;
+  }
+
+  .impact-bars {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .bar-item { }
+  .bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .bar-pct {
+    color: var(--steel);
+    font-weight: 400;
+  }
+  .bar-track {
+    height: 8px;
+    background: var(--ice);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+    animation: fillBar 1.2s ease-out forwards;
+  }
+  .bar-fill::after {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0; left: -100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes fillBar {
+    from { width: 0 !important; }
+  }
+  @keyframes shimmer {
+    to { left: 100%; }
+  }
+
+  .impact-content {}
+
+  .impact-point {
+    display: flex; gap: 20px; align-items: flex-start;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(13,27,62,0.08);
+  }
+  .impact-point:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .impact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--navy);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .impact-title {
+    font-size: 16px; font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .impact-desc {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.65;
+  }
+
+  /* CASE STUDIES */
+  .cases { background: var(--white); }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .case-card {
+    border: 1px solid rgba(13,27,62,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(13,27,62,0.1);
+  }
+
+  .case-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid rgba(13,27,62,0.07);
+  }
+
+  .case-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-bottom: 10px;
+  }
+
+  .case-company {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .case-subtitle {
+    font-size: 13px; color: var(--gray-text);
+  }
+
+  .case-body { padding: 24px 28px; }
+
+  .case-metric {
+    display: flex; gap: 12px; align-items: baseline;
+    margin-bottom: 16px;
+  }
+  .case-metric-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--navy-mid);
+    line-height: 1;
+  }
+  .case-metric-label {
+    font-size: 13px; color: var(--gray-text);
+  }
+
+  .case-desc {
+    font-size: 13px;
+    color: var(--gray-text);
+    line-height: 1.7;
+  }
+
+  /* HUMAN FACTOR */
+  .human { background: var(--navy-mid); }
+  .human .section-title { color: var(--white); }
+  .human .section-desc { color: rgba(200,216,240,0.7); }
+  .human .section-eyebrow { color: var(--amber-light); }
+  .human .section-eyebrow::before { background: var(--amber-light); }
+
+  .human-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .human-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,216,240,0.12);
+    border-radius: 4px;
+    padding: 32px;
+    transition: background 0.2s;
+  }
+  .human-card:hover { background: rgba(255,255,255,0.1); }
+
+  .human-card-icon { font-size: 28px; margin-bottom: 16px; }
+  .human-card-title {
+    font-size: 16px; font-weight: 500;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .human-card-desc {
+    font-size: 14px;
+    color: rgba(200,216,240,0.65);
+    line-height: 1.7;
+  }
+
+  .human-card-highlight {
+    background: rgba(212,134,42,0.15);
+    border-color: rgba(212,134,42,0.3);
+  }
+  .human-card-highlight .human-card-title { color: var(--amber-light); }
+
+  /* FUTURE */
+  .future { background: var(--off-white); }
+
+  .future-timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .future-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--navy), var(--steel), var(--ice));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    padding-left: 32px;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute; left: -38px; top: 4px;
+    width: 14px; height: 14px;
+    background: var(--white);
+    border: 2px solid var(--navy);
+    border-radius: 50%;
+  }
+
+  .timeline-year {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    color: var(--steel);
+    margin-bottom: 8px;
+  }
+
+  .timeline-title {
+    font-size: 18px; font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* TEAM */
+  .team-section {
+    background: var(--navy);
+    padding: 60px 80px;
+    text-align: center;
+  }
+
+  .team-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(200,216,240,0.5);
+    margin-bottom: 20px;
+  }
+
+  .team-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px; color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .team-members {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .team-member {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+
+  .member-avatar {
+    width: 56px; height: 56px;
+    background: var(--navy-mid);
+    border: 1px solid rgba(200,216,240,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--ice);
+  }
+
+  .member-name {
+    font-size: 14px; font-weight: 500; color: var(--white);
+  }
+  .member-id {
+    font-size: 12px; color: rgba(200,216,240,0.5);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(200,216,240,0.1);
+    padding: 28px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-left {
+    font-size: 13px;
+    color: rgba(200,216,240,0.4);
+  }
+
+  .footer-right {
+    font-size: 13px;
+    color: rgba(200,216,240,0.4);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 90px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-illustration { display: none; }
+    .stats-strip { grid-template-columns: 1fr 1fr; padding: 32px 24px; gap: 24px; }
+    .stat-item { border-right: none; padding: 0 !important; }
+    .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: 1fr; }
+    .flow-arrow { display: none; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .human-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px 24px; }
+    .team-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">智慧物流研究 · 第九組</div>
+  <div class="nav-links">
+    <a href="#intro">背景</a>
+    <a href="#pillars">核心技術</a>
+    <a href="#workflow">運作流程</a>
+    <a href="#impact">效益分析</a>
+    <a href="#cases">案例</a>
+    <a href="#future">未來展望</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">企業級 AI 轉型實戰指南</div>
+      <h1>智慧物流<br>與<span>人機協作</span>：<br>重構現代供應鏈<br>的未來藍圖</h1>
+      <p class="hero-sub">從演算法到心理安全感——探索自動化科技如何與人類勞動力共存，共同打造韌性供應鏈。</p>
+      <div class="hero-cta">
+        <a href="#intro" class="btn-primary">開始探索 →</a>
+        <a href="#cases" class="btn-ghost">查看案例</a>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <svg class="warehouse-svg" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Warehouse isometric illustration -->
+        <!-- Floor -->
+        <polygon points="250,60 460,180 250,300 40,180" fill="#1A3066" stroke="rgba(200,216,240,0.2)" stroke-width="1"/>
+        <!-- Back wall left -->
+        <polygon points="40,180 40,280 250,400 250,300" fill="#0F2050" stroke="rgba(200,216,240,0.15)" stroke-width="1"/>
+        <!-- Back wall right -->
+        <polygon points="460,180 460,280 250,400 250,300" fill="#152A5C" stroke="rgba(200,216,240,0.15)" stroke-width="1"/>
+
+        <!-- Shelves left back -->
+        <rect x="65" y="155" width="60" height="90" rx="1" fill="#0D2248" stroke="rgba(200,216,240,0.2)" stroke-width="0.5"/>
+        <rect x="68" y="158" width="54" height="12" rx="1" fill="#1A3566" opacity="0.8"/>
+        <rect x="68" y="175" width="54" height="12" rx="1" fill="#1A3566" opacity="0.8"/>
+        <rect x="68" y="192" width="54" height="12" rx="1" fill="#1A3566" opacity="0.8"/>
+        <rect x="68" y="209" width="54" height="12" rx="1" fill="#1A3566" opacity="0.8"/>
+
+        <!-- Shelves right back -->
+        <rect x="375" y="155" width="60" height="90" rx="1" fill="#0D2248" stroke="rgba(200,216,240,0.2)" stroke-width="0.5"/>
+        <rect x="378" y="158" width="54" height="12" rx="1" fill="#1A3566" opacity="0.8"/>
+        <rect x="378" y="175" width="54" height="12" rx="1" fill="#1A3566" opacity="0.8"/>
+        <rect x="378" y="192" width="54" height="12" rx="1" fill="#1A3566" opacity="0.8"/>
+        <rect x="378" y="209" width="54" height="12" rx="1" fill="#1A3566" opacity="0.8"/>
+
+        <!-- Conveyor belt -->
+        <ellipse cx="250" cy="175" rx="100" ry="20" fill="#0A1E42" stroke="rgba(200,216,240,0.25)" stroke-width="1"/>
+        <ellipse cx="250" cy="175" rx="88" ry="15" fill="#0D2248"/>
+        <!-- Belt lines -->
+        <line x1="170" y1="170" x2="170" y2="180" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+        <line x1="190" y1="168" x2="190" y2="182" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+        <line x1="210" y1="167" x2="210" y2="183" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+        <line x1="230" y1="166" x2="230" y2="184" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+        <line x1="250" y1="166" x2="250" y2="184" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+        <line x1="270" y1="166" x2="270" y2="184" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+        <line x1="290" y1="167" x2="290" y2="183" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+        <line x1="310" y1="168" x2="310" y2="182" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+        <line x1="330" y1="170" x2="330" y2="180" stroke="rgba(200,216,240,0.3)" stroke-width="1.5"/>
+
+        <!-- AMR Robot left -->
+        <g transform="translate(130, 215)">
+          <rect x="-20" y="-12" width="40" height="24" rx="4" fill="#D4862A" opacity="0.9"/>
+          <rect x="-16" y="-8" width="32" height="8" rx="2" fill="#F2C875" opacity="0.6"/>
+          <circle cx="-14" cy="12" r="5" fill="#0D1B3E"/>
+          <circle cx="14" cy="12" r="5" fill="#0D1B3E"/>
+          <circle cx="-14" cy="12" r="2.5" fill="#4A6FA5"/>
+          <circle cx="14" cy="12" r="2.5" fill="#4A6FA5"/>
+        </g>
+
+        <!-- AMR Robot right -->
+        <g transform="translate(370, 220)">
+          <rect x="-20" y="-12" width="40" height="24" rx="4" fill="#D4862A" opacity="0.9"/>
+          <rect x="-16" y="-8" width="32" height="8" rx="2" fill="#F2C875" opacity="0.6"/>
+          <circle cx="-14" cy="12" r="5" fill="#0D1B3E"/>
+          <circle cx="14" cy="12" r="5" fill="#0D1B3E"/>
+          <circle cx="-14" cy="12" r="2.5" fill="#4A6FA5"/>
+          <circle cx="14" cy="12" r="2.5" fill="#4A6FA5"/>
+        </g>
+
+        <!-- Worker figures -->
+        <!-- Worker 1 -->
+        <g transform="translate(195, 240)">
+          <circle cx="0" cy="-22" r="7" fill="#C8D8F0"/>
+          <rect x="-7" y="-15" width="14" height="20" rx="2" fill="#2A4A8A"/>
+          <line x1="-7" y1="-10" x2="-15" y2="0" stroke="#C8D8F0" stroke-width="3" stroke-linecap="round"/>
+          <line x1="7" y1="-10" x2="15" y2="-4" stroke="#C8D8F0" stroke-width="3" stroke-linecap="round"/>
+          <rect x="-5" y="5" width="4" height="14" rx="2" fill="#C8D8F0"/>
+          <rect x="1" y="5" width="4" height="14" rx="2" fill="#C8D8F0"/>
+        </g>
+
+        <!-- Worker 2 -->
+        <g transform="translate(305, 240)">
+          <circle cx="0" cy="-22" r="7" fill="#C8D8F0"/>
+          <rect x="-7" y="-15" width="14" height="20" rx="2" fill="#2A4A8A"/>
+          <line x1="-7" y1="-10" x2="-16" y2="-5" stroke="#C8D8F0" stroke-width="3" stroke-linecap="round"/>
+          <line x1="7" y1="-10" x2="15" y2="0" stroke="#C8D8F0" stroke-width="3" stroke-linecap="round"/>
+          <rect x="-5" y="5" width="4" height="14" rx="2" fill="#C8D8F0"/>
+          <rect x="1" y="5" width="4" height="14" rx="2" fill="#C8D8F0"/>
+        </g>
+
+        <!-- Worker 3 front -->
+        <g transform="translate(250, 295)">
+          <circle cx="0" cy="-24" r="8" fill="#C8D8F0"/>
+          <rect x="-8" y="-16" width="16" height="22" rx="2" fill="#D4862A"/>
+          <line x1="-8" y1="-10" x2="-18" y2="0" stroke="#C8D8F0" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="8" y1="-10" x2="18" y2="-2" stroke="#C8D8F0" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="-6" y="6" width="5" height="16" rx="2" fill="#C8D8F0"/>
+          <rect x="1" y="6" width="5" height="16" rx="2" fill="#C8D8F0"/>
+        </g>
+
+        <!-- Path arrows showing flow -->
+        <path d="M 155 220 Q 200 200 245 180" stroke="rgba(242,200,117,0.45)" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#arr)"/>
+        <path d="M 345 220 Q 300 200 255 180" stroke="rgba(242,200,117,0.45)" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#arr)"/>
+        <path d="M 250 195 L 250 265" stroke="rgba(242,200,117,0.45)" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#arr)"/>
+
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="rgba(242,200,117,0.7)"/>
+          </marker>
+        </defs>
+
+        <!-- Top server/monitor -->
+        <rect x="220" y="68" width="60" height="40" rx="3" fill="#0D2248" stroke="rgba(200,216,240,0.25)" stroke-width="1"/>
+        <rect x="224" y="72" width="52" height="28" rx="2" fill="#1A3566"/>
+        <!-- Screen lines -->
+        <line x1="228" y1="78" x2="272" y2="78" stroke="rgba(200,216,240,0.4)" stroke-width="1"/>
+        <line x1="228" y1="84" x2="260" y2="84" stroke="rgba(242,200,117,0.5)" stroke-width="1"/>
+        <line x1="228" y1="90" x2="265" y2="90" stroke="rgba(200,216,240,0.3)" stroke-width="1"/>
+
+        <!-- Boxes on shelves -->
+        <rect x="72" y="160" width="18" height="12" rx="1" fill="#D4862A" opacity="0.8"/>
+        <rect x="95" y="160" width="18" height="12" rx="1" fill="#4A6FA5" opacity="0.8"/>
+        <rect x="72" y="177" width="18" height="12" rx="1" fill="#4A6FA5" opacity="0.8"/>
+        <rect x="95" y="177" width="18" height="12" rx="1" fill="#D4862A" opacity="0.8"/>
+        <rect x="382" y="160" width="18" height="12" rx="1" fill="#D4862A" opacity="0.8"/>
+        <rect x="405" y="160" width="18" height="12" rx="1" fill="#4A6FA5" opacity="0.8"/>
+        <rect x="382" y="177" width="18" height="12" rx="1" fill="#4A6FA5" opacity="0.8"/>
+        <rect x="405" y="177" width="18" height="12" rx="1" fill="#D4862A" opacity="0.8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">78%</div>
+    <div class="stat-label">倉儲作業自動化<br>滲透率預測（2030）</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3.2×</div>
+    <div class="stat-label">人機協作揀貨<br>效率提升倍數</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">42%</div>
+    <div class="stat-label">物流業者已導入<br>AI 排程系統</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$1.9T</div>
+    <div class="stat-label">全球智慧物流市場<br>規模預估（2030）</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div class="intro-left">
+        <div class="section-eyebrow">研究背景</div>
+        <h2 class="section-title">為何物流業<br>必須轉型？</h2>
+        <p class="section-desc">電商爆炸性成長、消費者對時效要求日益嚴苛，傳統物流模式正面臨前所未有的壓力。人口老化導致勞動力短缺，而重複性高、環境惡劣的倉儲工作更加劇招募困難。唯有透過智慧化轉型，才能在效率、成本與員工體驗三者間取得平衡。</p>
+        <p class="section-desc" style="margin-bottom:0">本研究聚焦於人機協作（Human-Robot Collaboration）模式，探討技術落地的可行路徑、對勞動力結構的衝擊，以及如何建立令員工心理安全的轉型文化。</p>
+      </div>
+      <div class="intro-right">
+        <div class="challenge-card">
+          <div class="challenge-icon">⚡</div>
+          <div>
+            <div class="challenge-title">時效壓力持續攀升</div>
+            <div class="challenge-desc">次日達、當日達已成常態。訂單處理週期縮短要求揀貨、包裝、出庫全流程高度精準化。</div>
+          </div>
+        </div>
+        <div class="challenge-card">
+          <div class="challenge-icon">👷</div>
+          <div>
+            <div class="challenge-title">勞動力招募困難</div>
+            <div class="challenge-desc">倉儲工作體力需求大、重複性高，年輕世代意願低落，人力缺口持續擴大。</div>
+          </div>
+        </div>
+        <div class="challenge-card">
+          <div class="challenge-icon">📊</div>
+          <div>
+            <div class="challenge-title">資料孤島阻礙決策</div>
+            <div class="challenge-desc">庫存、訂單、運輸等系統互不相通，即時可視化與預測性決策難以實現。</div>
+          </div>
+        </div>
+        <div class="challenge-card">
+          <div class="challenge-icon">🌱</div>
+          <div>
+            <div class="challenge-title">永續與合規要求</div>
+            <div class="challenge-desc">碳排規範趨嚴、ESG 報告義務增加，企業必須在效率與環境責任間找到新平衡。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars" id="pillars">
+  <div class="section-inner">
+    <div class="section-eyebrow">核心技術架構</div>
+    <h2 class="section-title">六大技術支柱</h2>
+    <p class="section-desc">智慧物流的轉型不依賴單一技術，而是由六個互相強化的技術層共同構成。</p>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon-wrap">🤖</div>
+        <div class="pillar-title">自主移動機器人（AMR）</div>
+        <div class="pillar-desc">不需固定軌道，利用 SLAM 演算法自主導航，可動態規避障礙物，與人類共享工作空間。相較傳統 AGV 更具彈性，部署成本更低。</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon-wrap">🧠</div>
+        <div class="pillar-title">AI 智慧排程系統</div>
+        <div class="pillar-desc">結合機器學習與作業研究，動態分配揀貨任務、優化倉位規劃，並根據訂單波動即時調整資源配置，大幅降低人員空走距離。</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon-wrap">📡</div>
+        <div class="pillar-title">物聯網感測網絡</div>
+        <div class="pillar-desc">遍布倉儲的 RFID、重量感測器、溫濕度探針構成即時感知層，提供庫存精確位置、環境狀態與設備健康度的連續數據流。</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">04</div>
+        <div class="pillar-icon-wrap">👁️</div>
+        <div class="pillar-title">電腦視覺品管</div>
+        <div class="pillar-desc">部署於輸送帶的高速相機搭配深度學習模型，可自動檢測瑕疵品、核對商品標籤、辨識條碼，準確率超越人工檢視且可全天候運作。</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">05</div>
+        <div class="pillar-icon-wrap">☁️</div>
+        <div class="pillar-title">雲端數據中台</div>
+        <div class="pillar-desc">整合 WMS、TMS、ERP 等異構系統，建立統一數據湖，支援跨部門協作分析、供應商協同規劃與端到端可視化追蹤。</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">06</div>
+        <div class="pillar-icon-wrap">🦾</div>
+        <div class="pillar-title">協作型機械臂</div>
+        <div class="pillar-desc">Cobot 設計遵循安全規範 ISO/TS 15066，可感知人類接近並自動降速，適合分揀、碼垛等半結構化任務，填補全自動化難以觸及的場景。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="workflow" id="workflow">
+  <div class="section-inner">
+    <div class="section-eyebrow">運作流程</div>
+    <h2 class="section-title">訂單到交付的<br>智慧化旅程</h2>
+    <p class="section-desc">從訂單接收到最後一哩配送，AI 與機器人系統在每個節點輔助或替代人力，形成高效閉環。</p>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-num">STEP 01</div>
+        <div class="flow-step-icon">📥</div>
+        <div class="flow-step-title">訂單接收與解析</div>
+        <div class="flow-step-desc">AI 系統自動解析多通路訂單，合批、優先排序，並預測備料需求。</div>
+        <div class="flow-arrow">→</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">STEP 02</div>
+        <div class="flow-step-icon">🗺️</div>
+        <div class="flow-step-title">路徑規劃</div>
+        <div class="flow-step-desc">排程引擎計算最短揀貨路徑，分配 AMR 與人員任務，避免瓶頸。</div>
+        <div class="flow-arrow">→</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">STEP 03</div>
+        <div class="flow-step-icon">🤝</div>
+        <div class="flow-step-title">人機協同揀貨</div>
+        <div class="flow-step-desc">AMR 帶貨至工作站，員工完成精細操作，分工互補各展所長。</div>
+        <div class="flow-arrow">→</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">STEP 04</div>
+        <div class="flow-step-icon">✅</div>
+        <div class="flow-step-title">視覺品質檢驗</div>
+        <div class="flow-step-desc">電腦視覺自動核對商品、數量、包裝完整性，異常即時告警。</div>
+        <div class="flow-arrow">→</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-num">STEP 05</div>
+        <div class="flow-step-icon">🚚</div>
+        <div class="flow-step-title">出庫與配送調度</div>
+        <div class="flow-step-desc">TMS 動態規劃配送路線，結合交通預測最小化運輸時間與油耗。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="section-inner">
+    <div class="section-eyebrow">效益分析</div>
+    <h2 class="section-title">量化轉型成效</h2>
+    <p class="section-desc">根據國際倉儲物流協會（IWLA）統計，導入人機協作系統的企業在多項關鍵指標上呈現顯著改善。</p>
+    <div class="impact-grid">
+      <div class="impact-visual">
+        <div class="impact-bars">
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>揀貨效率提升</span>
+              <span class="bar-pct">+68%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 68%; background: #1A3066;"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>訂單錯誤率降低</span>
+              <span class="bar-pct">−82%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 82%; background: #2A4A8A;"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>員工職災件數減少</span>
+              <span class="bar-pct">−45%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 45%; background: #4A6FA5;"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>庫存盤點準確率</span>
+              <span class="bar-pct">99.4%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 99.4%; background: #D4862A;"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>整體倉儲空間利用率提升</span>
+              <span class="bar-pct">+31%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 31%; background: #1A3066;"></div>
+            </div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label">
+              <span>單位作業成本下降</span>
+              <span class="bar-pct">−29%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 29%; background: #2A4A8A;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="impact-content">
+        <div class="impact-point">
+          <div class="impact-icon">⚡</div>
+          <div>
+            <div class="impact-title">效率：人機分工創造乘數效應</div>
+            <div class="impact-desc">AMR 負責長途搬運，員工聚焦高技能操作，消除移動浪費，揀貨速度可提升至 600+ 件／小時。</div>
+          </div>
+        </div>
+        <div class="impact-point">
+          <div class="impact-icon">🛡️</div>
+          <div>
+            <div class="impact-title">安全：機器承擔高風險作業</div>
+            <div class="impact-desc">重物搬運、高架存取等傷害高風險工作移交自動化設備，員工職場安全大幅提升，降低企業勞安責任。</div>
+          </div>
+        </div>
+        <div class="impact-point">
+          <div class="impact-icon">🔄</div>
+          <div>
+            <div class="impact-title">彈性：動態調整應對波峰需求</div>
+            <div class="impact-desc">雙十一、黑色星期五等訂單峰值期間，系統可快速調度額外機器人資源，無需大量臨時招募人力。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases" id="cases">
+  <div class="section-inner">
+    <div class="section-eyebrow">企業案例</div>
+    <h2 class="section-title">領導者的實戰經驗</h2>
+    <p class="section-desc">全球標竿企業已在人機協作領域積累豐富成果，提供可複製的轉型藍圖。</p>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-tag">電商物流</div>
+          <div class="case-company">Amazon</div>
+          <div class="case-subtitle">Kiva 機器人 → Proteus 自主系統</div>
+        </div>
+        <div class="case-body">
+          <div class="case-metric">
+            <div class="case-metric-num">750,000+</div>
+            <div class="case-metric-label">部署機器人數量</div>
+          </div>
+          <div class="case-desc">從 2012 年收購 Kiva 開始，Amazon 建立了全球最大規模的倉儲機器人體系。最新 Proteus 可在人員區域自主移動，實現真正的人機共存工作場域，揀貨效率提升超過 400%。</div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-tag">快時尚物流</div>
+          <div class="case-company">ZARA</div>
+          <div class="case-subtitle">智慧倉儲轉型計畫</div>
+        </div>
+        <div class="case-body">
+          <div class="case-metric">
+            <div class="case-metric-num">50%</div>
+            <div class="case-metric-label">補貨時間縮短</div>
+          </div>
+          <div class="case-desc">Inditex 集團在西班牙 Zaragoza 建立全自動化倉儲中心，整合 AI 需求預測與自動化配送系統，實現從倉庫到全球門市的精準補貨，大幅降低庫存積壓風險。</div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-tag">醫藥冷鏈</div>
+          <div class="case-company">DHL</div>
+          <div class="case-subtitle">SmartWarehouse 計畫</div>
+        </div>
+        <div class="case-body">
+          <div class="case-metric">
+            <div class="case-metric-num">99.9%</div>
+            <div class="case-metric-label">溫控準確率</div>
+          </div>
+          <div class="case-desc">在醫藥供應鏈中，DHL 部署 IoT 溫度感測網絡搭配 AI 異常預警，確保疫苗、生物製劑的冷鏈完整性。同時引入 AR 眼鏡輔助人員揀貨，錯誤率降至 0.01% 以下。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HUMAN FACTOR -->
+<section class="human" id="human">
+  <div class="section-inner">
+    <div class="section-eyebrow">勞動力發展</div>
+    <h2 class="section-title">人的因素：轉型<br>成功的關鍵變數</h2>
+    <p class="section-desc">技術僅是轉型的必要條件，員工的接受度與能力提升才是充分條件。忽視人的因素是最常見的轉型失敗原因。</p>
+    <div class="human-grid">
+      <div class="human-card human-card-highlight">
+        <div class="human-card-icon">🧘</div>
+        <div class="human-card-title">建立心理安全感</div>
+        <div class="human-card-desc">員工對「被機器取代」的焦慮是轉型阻力的根源。企業需透明溝通轉型路徑，承諾再培訓優先於裁員，才能降低抗拒、提升配合意願。</div>
+      </div>
+      <div class="human-card">
+        <div class="human-card-icon">📚</div>
+        <div class="human-card-title">再技能化（Reskilling）計畫</div>
+        <div class="human-card-desc">操作員轉型為機器人協調員、數據分析師或維護技術員。企業應提供系統性培訓路徑，讓員工在自動化浪潮中持續創造價值，而非被邊緣化。</div>
+      </div>
+      <div class="human-card">
+        <div class="human-card-icon">🎯</div>
+        <div class="human-card-title">人機介面（HMI）設計</div>
+        <div class="human-card-desc">良好的人機介面降低認知負擔，讓員工能直覺理解機器人狀態、接收任務指引。AR 輔助揀貨、語音導引等技術已顯著縮短新人學習曲線。</div>
+      </div>
+      <div class="human-card">
+        <div class="human-card-icon">📏</div>
+        <div class="human-card-title">績效評估體系重設計</div>
+        <div class="human-card-desc">人機協作下，傳統個人件數 KPI 不再適用。需轉向評估人機系統整體吞吐量、異常處理能力、跨職能協作等複合指標，公平反映員工貢獻。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section class="future" id="future">
+  <div class="section-inner">
+    <div class="section-eyebrow">未來展望</div>
+    <h2 class="section-title">供應鏈的<br>下一個十年</h2>
+    <p class="section-desc">技術進步與商業模式創新正在加速融合，未來物流將呈現截然不同的面貌。</p>
+    <div class="future-timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2025–2026 · 現在</div>
+        <div class="timeline-title">大規模部署與標準化</div>
+        <div class="timeline-desc">AMR 採購成本持續下降，中小型物流業者開始大量導入。WMS-機器人整合介面逐步標準化，降低供應商鎖定風險。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: var(--steel);"></div>
+        <div class="timeline-year">2027–2028 · 近期</div>
+        <div class="timeline-title">生成式 AI 進入供應鏈決策</div>
+        <div class="timeline-desc">大型語言模型整合至 TMS，自然語言查詢庫存狀態、即時生成應變方案。預測性供應鏈成為主流，需求感知能力提升至週級精度。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: var(--ice);"></div>
+        <div class="timeline-year">2029–2030 · 中期</div>
+        <div class="timeline-title">自主供應鏈（Autonomous Supply Chain）</div>
+        <div class="timeline-desc">端對端自動化覆蓋採購、倉儲、配送全流程，人員主要承擔例外處理、創意優化與策略決策。供應鏈韌性指標成為企業核心競爭力。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: rgba(200,216,240,0.5);"></div>
+        <div class="timeline-year">2030+ · 願景</div>
+        <div class="timeline-title">具備自我修復能力的智慧物流生態系</div>
+        <div class="timeline-desc">供應鏈可感知外部衝擊（地緣政治、氣候事件），自動重新路由、快速尋源替代供應商，並透過數位攣生模擬評估風險，實現前瞻性韌性管理。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<div class="team-section">
+  <div class="team-label">物流管理 · 第九組</div>
+  <div class="team-title">人機協作與物流勞動力發展研究團隊</div>
+  <div class="team-members">
+    <div class="team-member">
+      <div class="member-avatar">高</div>
+      <div class="member-name">高丞駿</div>
+      <div class="member-id">5B433017</div>
+    </div>
+    <div class="team-member">
+      <div class="member-avatar">朱</div>
+      <div class="member-name">朱烜毅</div>
+      <div class="member-id">5B433020</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">智慧物流與人機協作：重構現代供應鏈的未來藍圖</div>
+  <div class="footer-right">© 2025 第九組 · 物流管理研究</div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.animation = 'none';
+          bar.offsetHeight;
+          bar.style.animation = 'fillBar 1.2s ease-out forwards';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const impactSection = document.querySelector('.impact');
+  if (impactSection) observer.observe(impactSection);
+</script>
+</body>
+</html>
